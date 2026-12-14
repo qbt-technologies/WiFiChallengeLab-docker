@@ -19,6 +19,14 @@ command -v docker >/dev/null 2>&1 || fail "Docker no está instalado"
 docker info >/dev/null 2>&1 || fail "El servicio de Docker no está corriendo (sudo systemctl start docker)"
 command -v airmon-ng >/dev/null 2>&1 || echo -e "${YELLOW}[!] aircrack-ng no encontrado — instálalo para poder hacer los ataques${NC}"
 
+if ! find /lib/firmware -name 'regulatory.db' 2>/dev/null | grep -q .; then
+    fail "wireless-regdb no está instalado — las redes 5GHz no funcionarán sin él.
+    Instálalo con:
+      Arch/Manjaro:  sudo pacman -S wireless-regdb
+      Debian/Ubuntu: sudo apt install wireless-regdb
+      Fedora:        sudo dnf install wireless-regdb"
+fi
+
 FREE_RAM=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
 [ "$FREE_RAM" -lt 3000 ] && echo -e "${YELLOW}[!] Solo ${FREE_RAM}MB de RAM disponible — se recomiendan al menos 4GB libres${NC}"
 
