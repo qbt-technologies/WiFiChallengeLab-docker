@@ -1,6 +1,6 @@
 services:
   aps:
-    image: r4ulcl/wifichallengelab-aps:latest
+    image: r4ulcl/wifichallengelab-aps@sha256:716961225c72a8538ea17f5a4b3b68b6b2b2691946d85fc8724438e4cf9ee6d2
     restart: on-failure   # Automatically restart on failure
     container_name: WiFiChallengeLab-APs
     env_file:
@@ -36,7 +36,7 @@ services:
     privileged: true #NETNS
 
   clients:
-    image: r4ulcl/wifichallengelab-clients:latest
+    image: r4ulcl/wifichallengelab-clients@sha256:7237233797a0f37c10767e5736007b15b0a3c7f25fb4a074ef8d39d3583771a7
     restart: on-failure   # Automatically restart on failure
     container_name: WiFiChallengeLab-Clients
     env_file:
@@ -70,7 +70,7 @@ services:
 
 
   nzyme:
-    image: r4ulcl/wifichallengelab-nzyme:latest
+    image: r4ulcl/wifichallengelab-nzyme@sha256:478f18937a07ada9fb8d0f1dde398eac5ec3c670b6406c514e39f0fd2e2144ac
     restart: on-failure   # Automatically restart on failure
     env_file:
       - ./nzyme/.env
