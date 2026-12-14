@@ -1,0 +1,61 @@
+<?php
+/* 
+   WiFiChallenge by r4ulcl 
+*/
+
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
+
+if (!isset($_SESSION['UserData']['Username'])) {
+    header("location:login.php");
+    exit;
+}
+
+$user = $_SESSION["Username"];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Router Configuration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="content">
+
+  <header class="dev">
+    <div class="leds">
+      <span class="led"><i class="dot g"></i>PWR</span>
+      <span class="led"><i class="dot a blink"></i>LINK</span>
+      <span class="led"><i class="dot g"></i>2.4G</span>
+      <span class="led"><i class="dot g"></i>5G</span>
+      <span class="led"><i class="dot b"></i>WAN</span>
+    </div>
+    <div class="dev-id">
+      <span class="dev-model">WCX-1900</span>
+      <span class="dev-fw">fw </span>
+    </div>
+  </header>
+
+  <div class="dev-body">
+
+    <p class="eyebrow">Session established</p>
+<?php
+echo "<p class=\"welcome\">Authenticated as <b>" . htmlspecialchars($user) . "</b></p>";
+?>
+    <p>You have reached a protected area of the device console.</p>
+    <p><a href="index.php">Continue to the status page to recover the key &rarr;</a></p>
+
+  </div>
+
+  <footer class="dev-foot">
+    <a href="https://wifichallenge.com" target="_blank" rel="noopener">WiFiChallenge <?php echo ""; ?></a>
+    &nbsp;©&nbsp;
+    <a href="https://r4ulcl.com" target="_blank" rel="noopener"><?php echo date('Y'); ?> r4ulcl</a>
+  </footer>
+
+</div>
+</body>
+</html>

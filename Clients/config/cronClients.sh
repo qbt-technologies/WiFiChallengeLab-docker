@@ -21,6 +21,9 @@ service apache2 start > /root/logs/apache2.log 2>&1 &
 
 sleep 10
 
+# Route DNS through WiFi (OPN) so queries are visible over the air (after DHCP)
+ip route add 8.8.8.8/32 via 192.168.10.1 dev wlan47 2>/dev/null
+
 # DHCP
 while :
 do
@@ -134,6 +137,12 @@ do
 		--data-urlencode "Password=$PASS_WEB_OPN3_CLEAR" \
 		--data-urlencode "Submit=Login" \
 		-c /tmp/userFree3 -b /tmp/userFree3 &
+
+	# DNS traffic - browsing simulation (generates capturable DNS queries over WiFi)
+	timeout 5 curl -s --interface $WLAN_CLIENT_OPN1 http://weather.com > /dev/null 2>&1 &
+	timeout 5 curl -s --interface $WLAN_CLIENT_OPN2 http://neverssl.com > /dev/null 2>&1 &
+	timeout 5 curl -s --interface $WLAN_CLIENT_OPN1 http://booking.com > /dev/null 2>&1 &
+	timeout 5 curl -s --interface $WLAN_CLIENT_OPN2 http://gmail.com > /dev/null 2>&1 &
 
 	# WPA3 Downgrade
 	curl -s "http://$IP_DOWNGRADE.1/login.php" --interface $WLAN_CLIENT_SAE_DOWNGRADE --compressed \

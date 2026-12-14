@@ -45,6 +45,7 @@ services:
       - ./certs:/root/certs/:ro
       - /lib/modules:/lib/modules
       - ./logsClient:/root/logs/
+      - ./Clients/config/cronClients.sh:/root/cronClients.sh:ro
     depends_on:
       - aps
     network_mode: host #NETNS
