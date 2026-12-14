@@ -62,14 +62,17 @@ until docker inspect WiFiChallengeLab-Clients --format='{{.State.Health.Status}}
 done
 ok "Clientes operativos"
 
-info "Esperando a que los clientes WiFi obtengan IP..."
+info "Esperando a que los clientes WiFi obtengan IP (puede tardar ~2 min)..."
 TRIES=0
 until docker exec WiFiChallengeLab-Clients ip netns exec ns-client ip addr show wlan47 2>/dev/null | grep -q 'inet '; do
-    sleep 3
+    sleep 5
     TRIES=$((TRIES+1))
-    [ "$TRIES" -gt 30 ] && { echo -e "${YELLOW}[!] wlan47 no obtuvo IP — la ruta DNS no se aplicó${NC}"; break; }
+    [ "$TRIES" -gt 40 ] && { echo -e "${YELLOW}[!] wlan47 no obtuvo IP — ejecuta manualmente: docker exec WiFiChallengeLab-Clients ip netns exec ns-client ip route add 8.8.8.8/32 via 192.168.10.1 dev wlan47${NC}"; break; }
 done
-docker exec WiFiChallengeLab-Clients ip netns exec ns-client ip route add 8.8.8.8/32 via 192.168.10.1 dev wlan47 2>/dev/null || true
+if docker exec WiFiChallengeLab-Clients ip netns exec ns-client ip addr show wlan47 2>/dev/null | grep -q 'inet '; then
+    docker exec WiFiChallengeLab-Clients ip netns exec ns-client ip route add 8.8.8.8/32 via 192.168.10.1 dev wlan47 2>/dev/null || true
+    ok "Ruta DNS por WiFi configurada"
+fi
 
 echo ""
 ok "Laboratorio desplegado correctamente"
