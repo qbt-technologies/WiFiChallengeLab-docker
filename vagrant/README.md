@@ -1,92 +1,28 @@
-# Create WiFiChallenge Lab 2.0 using Vagrant
+# Vagrant — Construcción de la VM
 
-``` bash
-# Core (reload provisioner)
-vagrant plugin install vagrant-reload
+Scripts para generar una máquina virtual preconfigurada con todo el laboratorio instalado. Útil para distribuir el lab como OVA/QCOW2.
 
-# Providers
-vagrant plugin install vagrant-vmware-desktop
-vagrant plugin install vagrant-hyperv
-vagrant plugin install vagrant-qemu
+## Estructura
 
-# Optional helper for VirtualBox Guest Additions
-vagrant plugin install vagrant-vbguest
-
-# Show installed plugins
-vagrant plugin list
+```
+vagrant/
+├── vagrantfile                # Definición de la VM (VirtualBox, VMware, Hyper-V, QEMU)
+├── install.sh                 # Instalación base (Docker, dependencias)
+├── installTools.sh            # Herramientas de ataque (aircrack-ng, hashcat, etc.)
+├── installRDP.sh              # Escritorio remoto (xRDP)
+└── create.sh                  # Script auxiliar para crear la VM
 ```
 
-## For VirtualBox
-
-Create and start the VM (about 1 hour 30 minutes):
+## Providers soportados
 
 ```bash
-vagrant up virtualbox_vm
+vagrant up virtualbox_vm                      # VirtualBox
+vagrant up vmware_vm                          # VMware
+vagrant up hyper-v_vm --provider=hyperv       # Hyper-V
+vagrant up qemu_vm --provider=qemu            # QEMU/KVM
 ```
 
-Connect the VM
+## Notas
 
-```bash
-vagrant ssh virtualbox_vm
-```
-
-Or RDP to IP 192.168.56.10 and port 3389 (using [remmina](https://remmina.org/) or other RDP client)
-
-
-### Compress after install to export OVA
-
-```
-VBoxManage modifyhd --compact ubuntu-focal-20.04-cloudimg.vmdk
-```
-
-
-## For VMWare
-Create and start the VM (about 1 hour 30 minutes)::
-
-``` bash
-vagrant up vmware_vm 
-```
-
-Connect the VM
-``` bash
-vagrant ssh vmware_vm 
-```
-
-Or RDP to IP 192.168.59.10 and port 3389 (using [remmina](https://remmina.org/) or other RDP client)
-
-### Compress after install to export OVA
-
-```
-```
-
-## For QEMU
-
-On Linux, install QEMU/KVM and the Vagrant QEMU provider. The provider uses a
-virtio disk and virtio network device; the guest installer builds an initramfs
-that supports both QEMU (`/dev/vda`) and the SATA-style disks used by the other
-providers.
-
-```bash
-vagrant plugin install vagrant-qemu
-vagrant up qemu_vm --provider=qemu
-```
-
-Connect to the VM through Vagrant SSH:
-
-```bash
-vagrant ssh qemu_vm --provider=qemu
-```
-
-The QEMU provider uses its user-mode NAT network. Unlike VirtualBox and VMware,
-the QEMU definition does not provide a documented host-only RDP address.
-
-The helper script supports the same provider:
-
-```bash
-bash create.sh qemu
-```
-
-## After create VM
-
-- SSH as user and as vagrant to configure GUI 
-- Remove /etc/fstab share folder if used
+- Si no usas Vagrant, puedes ejecutar `install.sh` directamente en una Debian 12 para instalar todo.
+- El método recomendado para el curso es clonar el repo y usar `deploy.sh` directamente.
