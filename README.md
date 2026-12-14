@@ -1,300 +1,64 @@
-<p align="center">
-  <img src="images/B-WifiChallengeLab-LOGO.png" alt="WiFiChallengeLab Lab">
-</p>
+# WiFiChallengeLab
 
-<p align="center">
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/releases"><img src="https://img.shields.io/github/v/release/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=github" alt="Latest release"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=gnu" alt="License"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/commits/main"><img src="https://img.shields.io/github/last-commit/r4ulcl/WiFiChallengeLab-docker/main?style=flat&logo=git&logoColor=white&label=last%20commit%20(main)" alt="Last commit (main)"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/commits/dev"><img src="https://img.shields.io/github/last-commit/r4ulcl/WiFiChallengeLab-docker/dev?style=flat&logo=git&logoColor=white&label=last%20commit%20(dev)" alt="Last commit (dev)"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker"><img src="https://img.shields.io/github/languages/top/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=gnubash&logoColor=white" alt="Top language"></a>
-</p>
+Entorno de laboratorio para practicar ataques WiFi contra redes OPN, WEP, WPA2, WPA3 y Enterprise (MGT).
 
-<p align="center">
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/stargazers"><img src="https://img.shields.io/github/stars/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=github" alt="Stars"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/network/members"><img src="https://img.shields.io/github/forks/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=github" alt="Forks"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/issues"><img src="https://img.shields.io/github/issues/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=github" alt="Open issues"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/graphs/contributors"><img src="https://img.shields.io/github/contributors/r4ulcl/WiFiChallengeLab-docker?style=flat&logo=github" alt="Contributors"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker"><img src="https://sloc.xyz/github/r4ulcl/WiFiChallengeLab-docker" alt="Lines of code"></a>
-</p>
+Fork personalizado de [WiFiChallengeLab-docker](https://github.com/r4ulcl/WiFiChallengeLab-docker) por [@r4ulcl](https://github.com/r4ulcl), con escenarios y nombres realistas.
 
-<p align="center">
-  <a href="https://hub.docker.com/r/r4ulcl/wifichallengelab-aps"><img src="https://img.shields.io/docker/image-size/r4ulcl/wifichallengelab-aps?style=flat&logo=docker&logoColor=white&label=aps" alt="APs Docker image size"></a>
-  <a href="https://hub.docker.com/r/r4ulcl/wifichallengelab-aps"><img src="https://img.shields.io/docker/pulls/r4ulcl/wifichallengelab-aps?style=flat&label=pulls" alt="APs Docker pulls"></a>
-  <a href="https://hub.docker.com/r/r4ulcl/wifichallengelab-clients"><img src="https://img.shields.io/docker/image-size/r4ulcl/wifichallengelab-clients?style=flat&logo=docker&logoColor=white&label=clients" alt="Clients Docker image size"></a>
-  <a href="https://hub.docker.com/r/r4ulcl/wifichallengelab-clients"><img src="https://img.shields.io/docker/pulls/r4ulcl/wifichallengelab-clients?style=flat&label=pulls" alt="Clients Docker pulls"></a>
-  <a href="https://hub.docker.com/r/r4ulcl/wifichallengelab-nzyme"><img src="https://img.shields.io/docker/image-size/r4ulcl/wifichallengelab-nzyme?style=flat&logo=docker&logoColor=white&label=nzyme" alt="nzyme Docker image size"></a>
-  <a href="https://hub.docker.com/r/r4ulcl/wifichallengelab-nzyme"><img src="https://img.shields.io/docker/pulls/r4ulcl/wifichallengelab-nzyme?style=flat&label=pulls" alt="nzyme Docker pulls"></a>
-</p>
+## Requisitos
 
-<p align="center">
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-aps.yml"><img src="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-aps.yml/badge.svg" alt="APs build"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-clients.yml"><img src="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-clients.yml/badge.svg" alt="Clients build"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-nzyme.yml"><img src="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-nzyme.yml/badge.svg" alt="nzyme build"></a>
-</p>
+- Linux con kernel `mac80211_hwsim` (la mayoría de distros lo traen)
+- Docker y Docker Compose
+- 4 GB de RAM libres mínimo
+- aircrack-ng, tshark, macchanger, mdk4, hashcat (para los ataques)
 
-<p align="center">
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-aps-dev.yml"><img src="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-aps-dev.yml/badge.svg" alt="APs (dev) build"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-clients-dev.yml"><img src="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-clients-dev.yml/badge.svg" alt="Clients (dev) build"></a>
-  <a href="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-nzyme-dev.yml"><img src="https://github.com/r4ulcl/WiFiChallengeLab-docker/actions/workflows/docker-image-nzyme-dev.yml/badge.svg" alt="nzyme (dev) build"></a>
-</p>
+> **Aviso:** el lab usa `network_mode: host` y `privileged: true`. Ejecútalo dentro de una VM, nunca en tu host físico.
 
-# WiFiChallengeLab-docker
-
-Docker version of WiFiChallenge Lab with reworked challenges and improved stability. A Debian virtual machine with virtualized networks and clients to practice WiFi attacks against OPN, WPA2, WPA3 and Enterprise networks.
-
-## Table of Contents
-
-- [Features](#features)
-- [CTFd Lab](#ctfd-lab)
-- [Changelog](#changelog)
-- [Deployment](#deployment)
-- [Usage](#usage)
-- [Customization](#customization)
-- [Open Source References](#open-source-references)
-- [Support this project](#support-this-project)
-- [Collaborators](#collaborators)
-- [License](#license)
-
-## Features
-
-- Runs entirely on Docker, removing the nested VMs of v1.0: the lab and its networks are virtualized with `mac80211_hwsim`, making it lighter and more stable.
-- Targets the full range of modern WiFi security: OPN, WPA2, WPA3 and Enterprise (MGT) networks.
-- Realistic attack scenarios, including WPA3 bruteforce and downgrade, multiple Enterprise (MGT) APs, real captive-portal evasion (not just MAC filtering), and client phishing with a fake website.
-- Gives the attacker 6 virtual WiFi adapters (`wlan0` to `wlan5`), backed by 71 `mac80211_hwsim` radios that drive the many simultaneous APs and clients.
-- Built-in monitoring and intrusion detection with the nzyme WIDS.
-- Deploy it your way: download a prebuilt VM, build your own with Vagrant (VirtualBox, VMware or Hyper-V), or run the containers directly on a Linux host or Kali.
-- Works on both x86-64 and ARM hosts, including Apple Silicon (M1, M2, etc.).
-- Guided challenges through the CTFd platform at [lab.wifichallenge.com](https://lab.WiFiChallenge.com/).
-- Prebuilt APs, clients and nzyme images published on Docker Hub to avoid building from scratch.
-
-## CTFd Lab
-
-For direct access to download the VM and complete the challenges, go to the CTFd web site:
-
-[WiFiChallenge Lab CTFd](https://lab.WiFiChallenge.com/)
-
-## Changelog
-
-Highlights of the move from v1.x to v2.x:
-
-- Remove nested VMs, replaced with Docker.
-- Add new attacks and rework existing ones to be more realistic:
-  - WPA3 bruteforce and downgrade
-  - Multiple Enterprise (MGT) APs
-  - Real captive portal evasion (instead of just MAC filtering)
-  - Phishing client with a fake website
-- Rework the WPS PIN attack: removed in v2.0 as outdated and oversimplified, then reintroduced in v2.2 with a custom `mac80211_hwsim` for a more realistic scenario.
-- Use Ubuntu as the OS instead of Debian (back to Debian in version 2.3).
-- Use Vagrant to build the VM so it is easy to replicate.
-- More virtual WiFi adapters:
-  - More APs
-  - More clients
-- Monitoring and detection using the nzyme WIDS.
-
-Changes after v2.0 can be found at [Changelog.md](https://github.com/r4ulcl/WiFiChallengeLab-docker/blob/main/Changelog.md)
-
-## Deployment
-
-> [!WARNING]  
-> The compose file uses `network_mode: host`, `privileged: true`, **and mounts** `/lib/modules`, giving the container direct host-network access and full kernel privileges. Run it only inside a VM, **never** on your physical host.
-
-Pick the method that fits your host:
-
-- **Option 1 - Prebuilt VM:** the fastest way to start on x86-64.
-- **Option 2 - Build a VM with Vagrant:** reproducible VirtualBox, VMware, Hyper-V or QEMU builds.
-- **Option 3 - Install on a Debian 12 VM:** recommended for Apple Silicon (M1, M2) and other custom VMs.
-- **Option 4 - Run the containers directly:** for Kali or any Linux host already inside a VM.
-
-### Option 1: Prebuilt Virtual Machine (Releases or Proton Drive)
-
-Download the version for your platform:
-
-- [From GitHub releases](https://github.com/r4ulcl/WiFiChallengeLab-docker/releases)
-- [From Proton Drive](https://drive.proton.me/urls/Q4WPB23W7R#Qk4nxMH8Q4oQ)
-
-Boot it, log in with user/user, and continue at [lab.wifichallenge.com](https://lab.WiFiChallenge.com/).
-
-#### Import the OVA into QEMU / libvirt
-
-Set `VERSION` to the release you downloaded, then unpack the OVA:
+## Despliegue
 
 ```bash
-VERSION="v2.5"   # match the file you downloaded
-unzip "WiFiChallenge Lab ${VERSION}.VirtualBox.zip" -d wifichallenge-lab
-cd wifichallenge-lab
-tar -xvf "WiFiChallenge Lab ${VERSION}.ova"
-```
-
-Convert the VirtualBox disk to qcow2. The OVA contains a single compressed,
-monolithic VMDK; use the disk image explicitly instead of a `*.vmdk` wildcard:
-
-```bash
-VMDK="WiFiChallenge Lab ${VERSION}-disk001.vmdk"
-QCOW2="$PWD/wifichallenge-lab.qcow2"
-
-qemu-img info -f vmdk "$VMDK"
-qemu-img check -f vmdk "$VMDK"
-qemu-img convert -p -m 1 -f vmdk -O qcow2 "$VMDK" "$QCOW2"
-```
-
-Only after `qemu-img convert` completes successfully, validate the new image:
-
-```bash
-qemu-img check -f qcow2 "$QCOW2"
-```
-
-You can keep the QCOW2 in the current directory. The `qemu:///system`
-connection must be able to read it; if QEMU reports a permission error, either
-move it to `/var/lib/libvirt/images/` or grant the QEMU user access to the
-containing directories and file.
-
-If you prefer the standard libvirt images folder:
-
-```bash
-sudo mv "$QCOW2" /var/lib/libvirt/images/
-QCOW2="/var/lib/libvirt/images/wifichallenge-lab.qcow2"
-```
-
-If the host supports TUN/TAP, make sure the default libvirt network is running:
-
-```bash
-sudo modprobe tun 2>/dev/null || true
-sudo virsh --connect qemu:///system net-list --all
-sudo virsh --connect qemu:///system net-start default 2>/dev/null || true
-sudo virsh --connect qemu:///system net-autostart default
-```
-
-Import and start the VM:
-
-```bash
-virt-install \
-  --connect qemu:///system \
-  --name wifichallenge-lab \
-  --memory 4096 \
-  --vcpus 2 \
-  --disk path="$QCOW2",format=qcow2,bus=sata \
-  --import \
-  --os-variant debian12 \
-  --network network=default,model=e1000 \
-  --graphics spice \
-  --noautoconsole
-```
-
-If the host has no usable TUN/TAP support and `virt-install` reports
-`Unable to open /dev/net/tun`, omit the network interface:
-
-```bash
-virt-install \
-  --connect qemu:///system \
-  --name wifichallenge-lab \
-  --memory 4096 \
-  --vcpus 2 \
-  --disk path="$QCOW2",format=qcow2,bus=sata \
-  --import \
-  --os-variant debian12 \
-  --network none \
-  --graphics spice \
-  --noautoconsole
-```
-
-### Option 2: Build the VM with Vagrant
-
-Requirements:
-
-- A host with at least 4 CPU cores and 4 GB of RAM.
-- Vagrant.
-- VirtualBox, VMware or Hyper-V.
-
-Clone the repository and open the vagrant folder:
-
-```bash
-git clone https://github.com/r4ulcl/WiFiChallengeLab-docker
-cd WiFiChallengeLab-docker/vagrant
-```
-
-Edit the Vagrantfile to set the memory and CPU to your needs:
-
-```bash
-nano vagrantfile
-```
-
-Then bring up the VM for your provider:
-
-```bash
-vagrant up vmware_vm                      # VMware
-vagrant up virtualbox_vm                  # VirtualBox
-vagrant up hyper-v_vm --provider=hyperv   # Hyper-V (run in an admin console)
-vagrant up qemu_vm --provider=qemu        # QEMU/KVM (Linux; requires vagrant-qemu)
-```
-
-### Option 3: Install on a Debian 12 VM (recommended for Apple Silicon)
-
-On Apple Silicon (M1, M2) and other hosts without Vagrant support, create a Debian 12 VM yourself (for example with UTM) and run the installer as root:
-
-```bash
-cd /var/
-git clone https://github.com/r4ulcl/WiFiChallengeLab-docker
-bash /var/WiFiChallengeLab-docker/vagrant/install.sh
-```
-
-Reboot, log in with user/user, and continue at [lab.wifichallenge.com](https://lab.WiFiChallenge.com/).
-
-### Option 4: Run the containers directly (Kali or any Linux VM)
-
-If you are already inside a Linux VM such as Kali, start the APs, clients and nzyme with Docker Compose:
-
-```bash
-git clone https://github.com/r4ulcl/WiFiChallengeLab-docker
+git clone https://github.com/qbt-technologies/WiFiChallengeLab-docker
 cd WiFiChallengeLab-docker
-docker compose --file docker-compose.yml up -d
+./deploy.sh
 ```
 
-## Usage
+El script carga los módulos del kernel, levanta los contenedores, aplica la personalización y configura el tráfico de los clientes automáticamente.
 
-### Attack from Debian VM
+## Uso
 
-- The tools are installed and can be found in the tools folder of the root home.
-- There are 6 antennas available for the attacker, `wlan0` to `wlan5`.
-- Do Not Disturb mode can be disabled when you want the APs and clients to start transmitting.
+- Interfaces de ataque disponibles: `wlan0` a `wlan5`
+- Poner en modo monitor: `sudo airmon-ng start wlan0`
+- Escanear redes: `sudo airodump-ng wlan0mon`
 
-### Attack from Host
+## Apagar el laboratorio
 
-- Start the docker-compose.yml file and use the virtual WLAN.
-- Use your own tools and configurations to attack.
+```bash
+./destroy.sh
+```
 
-## Customization
+## Redes disponibles
 
-### Modify config files
+| Red | Tipo | Ataque |
+|-----|------|--------|
+| Hotel_Marbell_Free | OPN | Portal cautivo, MAC spoofing |
+| Airport_WiFi | OPN oculta | Descubrimiento SSID |
+| Farmacia_Lopez | WEP | Cracking WEP |
+| CafeDelSol_5G | WPA2 PSK | Cracking PSK |
+| Universidad_AD | WPA2 PSK | PMKID |
+| Bufete_Roca | WPA2 PSK | Sin AP (cliente aislado) |
+| Congreso_Tech2025 | WPS | PIN WPS |
+| MERIDIAN-Corp | Enterprise | MSCHAPv2 / GTC |
+| MERIDIAN-Regional | Enterprise | Relay |
+| MERIDIAN-Global | Enterprise | EAP-TLS |
+| MERIDIAN-IT | WPA3 SAE | Downgrade |
+| CentroComercial_Free | OWE | Phishing OWE |
+| SysAdmin_Net | WPA2 PSK | Fuerza bruta |
+| MERIDIAN-Legacy | Enterprise | EAP-MD5 |
+| Laboratorio_I+D | WPA2 | 6 GHz |
 
-To modify the configuration, download the repository and edit the APs and clients files (in the VM the path is `/var/WiFiChallengeLab-docker`). The files are divided into APs, Clients, and Nzyme.
+## Créditos
 
-### Recompile Docker
+Proyecto original: [WiFiChallengeLab-docker](https://github.com/r4ulcl/WiFiChallengeLab-docker) por [r4ulcl](https://github.com/r4ulcl)
 
-To rebuild the images with your changes, edit `docker-compose.yml`, commenting out the `image:` line for each service and uncommenting its `build:` line. Then run `docker compose build` to create a new version.
+## Licencia
 
-## Open Source References
-
-See [OPEN_SOURCE_REFERENCES.md](./OPEN_SOURCE_REFERENCES.md) for the upstream projects, repositories, and licenses used in the lab. Update it when adding tools or changing install scripts.
-
-
-## Support this project
-
-### Certified WiFiChallenge Professional (CWP)
-
-<p align="center">
-  <a href="https://academy.wifichallenge.com/courses/certified-wifichallenge-professional-cwp">
-    <img src="https://import.cdn.thinkific.com/937577/eyw5HcfFRMml6M8GoFq3_FONDO%20CURSO.png">
-  </a>
-</p>
-
-  
-## Collaborators
-
-- Raúl Sampedro (@rsrdesarrollo) - Update the Nzyme Docker configuration to support ARM architecture
-
-- Oscar Alfonso (OscarAkaElvis / v1s1t0r, [airgeddon](https://github.com/v1s1t0r1sh3r3/airgeddon) author) - Collaboration in testing and script improvement
-
-## License
-
-[GNU General Public License v3.0](https://github.com/r4ulcl/WiFiChallengeLab-docker/blob/main/LICENSE) 
+[GNU General Public License v3.0](LICENSE)
