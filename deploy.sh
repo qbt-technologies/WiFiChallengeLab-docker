@@ -36,6 +36,12 @@ sudo modprobe cfg80211 ieee80211_regdom=US 2>/dev/null || fail "No se pudo carga
 sudo modprobe mac80211_hwsim radios=71 2>/dev/null || fail "No se pudo cargar mac80211_hwsim con 71 radios"
 ok "71 radios virtuales cargadas"
 
+info "Reiniciando wpa_supplicant y NetworkManager para detectar las interfaces..."
+sudo systemctl restart wpa_supplicant 2>/dev/null || true
+sleep 1
+sudo systemctl restart NetworkManager 2>/dev/null || true
+sleep 3
+
 # --- Docker ---
 info "Levantando contenedores (primera vez descarga ~1GB)..."
 docker compose up -d
