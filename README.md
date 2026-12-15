@@ -40,7 +40,7 @@ El script carga los módulos del kernel, levanta los contenedores, aplica la per
 | Red | Tipo | Ataque |
 |-----|------|--------|
 | Hotel_Marbell_Free | OPN | Portal cautivo, MAC spoofing |
-| Airport_WiFi | OPN oculta | Descubrimiento SSID |
+| airport | OPN oculta | Descubrimiento SSID |
 | Farmacia_Lopez | WEP | Cracking WEP |
 | CafeDelSol_5G | WPA2 PSK | Cracking PSK |
 | Universidad_AD | WPA2 PSK | PMKID |

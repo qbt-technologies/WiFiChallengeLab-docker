@@ -97,7 +97,7 @@ MAC_WPA_PSK2='28:6C:07:6F:F9:44'
 ############################################################
 # OPEN HIDDEN — wifi-free (AP)
 ############################################################
-ESSID_OPN_HIDDEN='Airport_WiFi'
+ESSID_OPN_HIDDEN='airport'
 WLAN_OPN_HIDDEN='wlan26'
 IP_OPN_HIDDEN='192.168.16'
 MAC_OPN_HIDDEN='F0:9F:C2:6A:88:26'
