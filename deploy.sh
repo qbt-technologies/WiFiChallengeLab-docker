@@ -55,6 +55,9 @@ until docker inspect WiFiChallengeLab-APs --format='{{.State.Health.Status}}' 2>
 done
 ok "APs operativos ($(docker exec WiFiChallengeLab-APs ip netns exec ns-ap pgrep -xc host_aps_apd 2>/dev/null) puntos de acceso)"
 
+info "Habilitando NAT en el AP para tráfico WiFi de clientes..."
+docker exec WiFiChallengeLab-APs ip netns exec ns-ap iptables -t nat -A POSTROUTING -o vpeer1 -j MASQUERADE 2>/dev/null || true
+
 info "Aplicando personalización web..."
 docker cp web/login.php WiFiChallengeLab-APs:/var/www/html/login.php
 docker cp web/index.php WiFiChallengeLab-APs:/var/www/html/index.php
