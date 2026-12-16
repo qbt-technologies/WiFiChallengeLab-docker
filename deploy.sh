@@ -42,6 +42,11 @@ sleep 1
 sudo systemctl restart NetworkManager 2>/dev/null || true
 sleep 3
 
+# --- Nzyme PostgreSQL fix ---
+info "Asegurando directorios de PostgreSQL para Nzyme..."
+sudo mkdir -p nzyme/nzyme-logs/data/{pg_notify,pg_tblspc,pg_replslot,pg_snapshots,pg_commit_ts,pg_dynshmem,pg_serial,pg_twophase,pg_stat_tmp,pg_xact} 2>/dev/null || true
+ok "Directorios de PostgreSQL verificados"
+
 # --- Docker ---
 info "Levantando contenedores (primera vez descarga ~1GB)..."
 docker compose up -d
