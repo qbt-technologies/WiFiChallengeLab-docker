@@ -83,6 +83,10 @@ if docker exec WiFiChallengeLab-Clients ip netns exec ns-client ip addr show wla
     ok "Ruta DNS por WiFi configurada"
 fi
 
+info "Iniciando limpieza periódica de cookies para forzar re-autenticaciones..."
+docker exec WiFiChallengeLab-Clients bash -c 'while true; do rm -f /tmp/userTest1 /tmp/userTest2 /tmp/userFree1 /tmp/userFree2 /tmp/userFree3 /tmp/userAnon1 /tmp/userAnon11 /tmp/userPhishing; sleep 60; done &' 2>/dev/null
+ok "Clientes se re-autenticarán cada ~60 segundos"
+
 echo ""
 ok "Laboratorio desplegado correctamente"
 echo ""
